@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wiktor Dobrosierdow &mdash; E-portfolio</title>
+  <!--
+    If you are looking for the interesting part, it is probably in the linked projects.
+  -->
+  <style>
+    :root {
+      --bg: #f7f5ef;
+      --paper: #fffdf8;
+      --text: #202020;
+      --muted: #66635d;
+      --line: #d8d2c5;
+      --accent: #234f6f;
+      --accent-soft: #e5eef3;
+      --soft: #f0ede5;
+      --max-width: 930px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      text-decoration-thickness: 2px;
+    }
+
+    .page {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 42px 22px 56px;
+    }
+
+    header {
+      border-bottom: 2px solid var(--line);
+      padding-bottom: 22px;
+      margin-bottom: 28px;
+    }
+
+    .small-heading {
+      margin: 0 0 6px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.0rem, 5vw, 3.2rem);
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+    }
+
+    .subtitle {
+      max-width: 720px;
+      margin: 12px 0 0;
+      color: #343434;
+      font-size: 1.05rem;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      margin-top: 16px;
+      color: var(--muted);
+    }
+
+    .links a {
+      font-weight: 600;
+    }
+
+    section {
+      margin-top: 34px;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+      font-size: 1.35rem;
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.03);
+    }
+
+    .card.featured {
+      grid-column: span 2;
+    }
+
+    .project-type {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .project-links {
+      margin-top: 8px;
+      font-size: 0.92rem;
+    }
+
+    .private-note {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      border-left: 3px solid var(--line);
+      padding-left: 10px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #16384f;
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+
+    .skills-list {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .skill-row {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 14px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .skill-row:last-child {
+      border-bottom: 0;
+    }
+
+    .skill-row strong {
+      font-weight: 700;
+    }
+
+    .skill-row span {
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: 42px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 760px) {
+      .grid,
+      .card.featured {
+        display: block;
+      }
+
+      .card {
+        margin-bottom: 12px;
+      }
+
+      .skill-row {
+        display: block;
+      }
+
+      .skill-row strong {
+        display: block;
+        margin-bottom: 3px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .page {
+        padding: 0;
+      }
+
+      .card,
+      .skills-list {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <p class="small-heading">Technical e-portfolio</p>
+      <h1>Wiktor Dobrosierdow</h1>
+      <p class="subtitle">
+        Information and Communication Technology student at KTH, with a cybersecurity track.
+        I am interested in cybersecurity, systems programming and practical tools that make technical work easier to understand or automate.
+      </p>
+      <div class="links">
+        <span>Email: <a href="mailto:wiktordkth@gmail.com">wiktordkth@gmail.com</a></span>
+        <span>GitHub: <a href="https://github.com/JadedTuna/" target="_blank" rel="noreferrer">github.com/JadedTuna</a></span>
+      </div>
+    </header>
+
+    <section>
+      <h2>Selected projects</h2>
+
+      <div class="grid">
+        <article class="card featured">
+          <h3>Building Networked Systems Security</h3>
+          <p class="project-type">Course project, KTH &mdash; EP2520 Building Networked Systems Security</p>
+          <p>
+            Course project with scripts, configuration notes and documentation for a small secure infrastructure setup.
+            The work covered OpenWRT routing and firewalling, DNS, VPN setup with WireGuard/OpenVPN, FreeRADIUS,
+            FreeIPA, Suricata IDS, Nextcloud and HTTPS with Let's Encrypt.
+          </p>
+          <p>
+            Most of the work was getting separate services and network components to behave correctly together: routing,
+            authentication, firewall rules, VPN access, certificates and monitoring. I also wrote notes about what was
+            running and how it was configured.
+          </p>
+          <p class="private-note">
+            The course required a private repository, so I cannot link the code or configuration files here.
+          </p>
+          <div class="tags">
+            <span class="tag">OpenWRT</span>
+            <span class="tag">firewalls</span>
+            <span class="tag">VPN</span>
+            <span class="tag">FreeRADIUS</span>
+            <span class="tag">FreeIPA</span>
+            <span class="tag">Suricata</span>
+            <span class="tag">HTTPS</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Palisade</h3>
+          <p class="project-type">Course project, KTH &mdash; DD2525 Language-Based Security</p>
+          <p>
+            Palisade is a small research programming language focused on static information flow analysis. The repository
+            contains the language implementation, examples and tests.
+          </p>
+          <p>
+            The project includes the language tooling around that analysis: tokenizing/parsing, type checking, symbol
+            handling, flow analysis, examples and tests. The flow analysis tracks how information labels move through the
+            program, so the tool can catch cases where data from a higher-security context affects output that should stay
+            low-security.
+          </p>
+          <p class="project-links"><a href="https://github.com/JadedTuna/palisade" target="_blank" rel="noreferrer">View repository</a></p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">static analysis</span>
+            <span class="tag">language security</span>
+            <span class="tag">tests</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Kernel / ELF loader</h3>
+          <p class="project-type">Course project &mdash; embedded systems and low-level C</p>
+          <p>
+            A small kernel/loader for a MIPS-based embedded environment. It can receive programs over serial or load ELF
+            programs stored in a UStar/TAR archive on EEPROM, then jump to the program entry point.
+          </p>
+          <p>
+            The project also includes syscall handling, serial I/O, EEPROM access, exception/debug output and a small
+            graphical file selector on the board display. Most of the work was low-level C/assembly, memory layout and
+            debugging on constrained hardware.
+          </p>
+          <p class="project-links"><a href="https://github.com/JadedTuna/is1200-project" target="_blank" rel="noreferrer">View repository</a></p>
+          <div class="tags">
+            <span class="tag">C</span>
+            <span class="tag">MIPS</span>
+            <span class="tag">ELF loading</span>
+            <span class="tag">UStar/TAR</span>
+            <span class="tag">syscalls</span>
+            <span class="tag">embedded systems</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>SMaRC QGIS Mission Control Plugin</h3>
+          <p class="project-type">Ongoing work, KTH &mdash; QGIS mission planning plugin</p>
+          <p>
+            A QGIS plugin for mission planning, fleet control and live vehicle tracking for SMaRC. The plugin integrates
+            with QGIS and is aimed at working with vehicle missions through a map-based interface.
+          </p>
+          <p>
+            My work is on the plugin itself: structure, UI code, QGIS integration and functionality for mission planning,
+            live tracking and sending commands.
+          </p>
+          <p class="project-links"><a href="https://github.com/JadedTuna/smarc_qgis_mission_control" target="_blank" rel="noreferrer">View repository</a></p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">QGIS</span>
+            <span class="tag">plugins</span>
+            <span class="tag">mission planning</span>
+            <span class="tag">vehicle tracking</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Apple Dictionary Tools</h3>
+          <p class="project-type">Open-source tooling &mdash; C and Python</p>
+          <p>
+            I made this because I wanted a practical way to get dictionary data out of Apple's binary dictionary format.
+            The toolchain extracts the data, cleans it up, checks the XML and can convert it into SQLite.
+          </p>
+          <p>
+            Some earlier code was used and modified, as noted in the repository.
+          </p>
+          <p class="project-links"><a href="https://github.com/JadedTuna/apple-dictionary" target="_blank" rel="noreferrer">View repository</a></p>
+          <div class="tags">
+            <span class="tag">C</span>
+            <span class="tag">Python</span>
+            <span class="tag">data extraction</span>
+            <span class="tag">open source</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Skills</h2>
+      <div class="skills-list">
+        <div class="skill-row">
+          <strong>Security and networks</strong>
+          <span>Network configuration, firewalls, VPNs, IDS, authentication services, penetration testing methodology, security reporting and static information flow analysis.</span>
+        </div>
+        <div class="skill-row">
+          <strong>Systems programming</strong>
+          <span>C/C++, assembly, ELF loading, syscalls, EEPROM access, embedded systems and debugging close to hardware.</span>
+        </div>
+        <div class="skill-row">
+          <strong>Tooling and scripting</strong>
+          <span>Python, command-line tools, parsing/type-checking tooling, data extraction/conversion, QGIS plugin development and Git/GitHub.</span>
+        </div>
+        <div class="skill-row">
+          <strong>Communication</strong>
+          <span>Technical documentation, teaching/assisting students, explaining technical problems and collaborating in technical teams.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
